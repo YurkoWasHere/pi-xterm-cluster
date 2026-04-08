@@ -2,6 +2,7 @@ let terminal;
 let fitAddon;
 let ws;
 let currentPort = null;
+const portBuffers = new Map();
 
 function initTerminal() {
     terminal = new Terminal({
@@ -86,8 +87,16 @@ function connectWebSocket() {
                 break;
                 
             case 'data':
+                const data = atob(msg.data);
+                
+                // Store data in port buffer
+                if (!portBuffers.has(msg.port)) {
+                    portBuffers.set(msg.port, []);
+                }
+                portBuffers.get(msg.port).push(data);
+                
+                // If this is the current port, write to terminal
                 if (msg.port === currentPort) {
-                    const data = atob(msg.data);
                     terminal.write(data);
                 }
                 break;
@@ -217,6 +226,14 @@ document.addEventListener('DOMContentLoaded', () => {
             terminal.clear();
             terminal.writeln(`\x1b[32mConnected to ${selectedPort}\x1b[0m`);
             terminal.writeln('');
+            
+            // Restore buffer for this port
+            if (portBuffers.has(selectedPort)) {
+                const buffer = portBuffers.get(selectedPort);
+                buffer.forEach(data => {
+                    terminal.write(data);
+                });
+            }
             
             if (ws && ws.readyState === WebSocket.OPEN) {
                 ws.send(JSON.stringify({
