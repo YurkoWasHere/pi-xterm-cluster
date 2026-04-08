@@ -8,6 +8,7 @@ function initTerminal() {
         cursorBlink: true,
         fontSize: 14,
         fontFamily: 'Menlo, Monaco, "Courier New", monospace',
+        scrollback: 10000,
         theme: {
             background: '#000000',
             foreground: '#00ff00',
@@ -158,9 +159,6 @@ function updatePortList(ports) {
         const li = document.createElement('li');
         li.innerHTML = `
             <span class="port-info">${port.path} @ ${port.baudRate} baud</span>
-            <div class="port-actions">
-                <button onclick="removePort('${port.path}')">Remove</button>
-            </div>
         `;
         list.appendChild(li);
     });
@@ -206,31 +204,6 @@ async function addPort() {
     }
 }
 
-async function removePort(portPath) {
-    if (!confirm(`Remove port ${portPath}?`)) {
-        return;
-    }
-    
-    try {
-        const response = await fetch(`/api/ports${portPath}`, {
-            method: 'DELETE'
-        });
-        
-        const data = await response.json();
-        if (data.success) {
-            updatePortList(data.ports);
-            updatePortSelect(data.ports);
-            if (currentPort === portPath) {
-                currentPort = null;
-                document.getElementById('portSelect').value = '';
-            }
-            terminal.writeln(`\r\n\x1b[33mRemoved port: ${portPath}\x1b[0m\r\n`);
-        }
-    } catch (error) {
-        console.error('Error removing port:', error);
-        terminal.writeln(`\r\n\x1b[31mError removing port: ${error.message}\x1b[0m\r\n`);
-    }
-}
 
 document.addEventListener('DOMContentLoaded', () => {
     initTerminal();

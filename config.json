@@ -6,7 +6,7 @@
     },
     {
       "path": "/dev/ttyUSB1",
-      "baudRate": 1500000
+      "baudRate": 115200
     }
   ]
 }
