@@ -41,7 +41,11 @@ function initTerminal() {
     terminal.loadAddon(webLinksAddon);
     
     terminal.open(document.getElementById('terminal'));
-    fitAddon.fit();
+    
+    // Add a small delay before initial fit to ensure DOM is ready
+    setTimeout(() => {
+        fitAddon.fit();
+    }, 100);
     
     terminal.writeln('Welcome to Serial Terminal');
     terminal.writeln('Select a serial port from the dropdown or add a new one');
@@ -237,7 +241,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 setTimeout(() => {
                     fitAddon.fit();
                     terminal.scrollToBottom();
-                }, 0);
+                    // Force a refresh to ensure bottom lines are visible
+                    terminal.refresh(0, terminal.rows - 1);
+                }, 50);
             }
             
             if (ws && ws.readyState === WebSocket.OPEN) {
