@@ -233,6 +233,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 buffer.forEach(data => {
                     terminal.write(data);
                 });
+                // Scroll to bottom after restoring buffer
+                terminal.scrollToBottom();
             }
             
             if (ws && ws.readyState === WebSocket.OPEN) {
