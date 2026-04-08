@@ -1,0 +1,12 @@
+{
+  "ports": [
+    {
+      "path": "/dev/ttyUSB0",
+      "baudRate": 115200
+    },
+    {
+      "path": "/dev/ttyUSB1",
+      "baudRate": 1500000
+    }
+  ]
+}

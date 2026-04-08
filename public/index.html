@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serial Terminal</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xterm@5.3.0/css/xterm.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Serial Terminal</h1>
+            <div class="controls">
+                <div class="port-selector">
+                    <label for="portSelect">Serial Port:</label>
+                    <select id="portSelect">
+                        <option value="">Select a port...</option>
+                    </select>
+                    <button id="refreshPorts">↻</button>
+                </div>
+                <div class="port-config">
+                    <input type="text" id="newPort" placeholder="/dev/ttyUSB0">
+                    <input type="number" id="baudRate" placeholder="115200" value="115200">
+                    <button id="addPort">Add Port</button>
+                </div>
+                <div class="status">
+                    <span id="connectionStatus" class="disconnected">Disconnected</span>
+                </div>
+            </div>
+        </header>
+        
+        <div class="terminal-container">
+            <div id="terminal"></div>
+        </div>
+        
+        <div class="info-panel">
+            <h3>Configured Ports</h3>
+            <ul id="portList"></ul>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/xterm@5.3.0/lib/xterm.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xterm-addon-fit@0.8.0/lib/xterm-addon-fit.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xterm-addon-web-links@0.9.0/lib/xterm-addon-web-links.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
