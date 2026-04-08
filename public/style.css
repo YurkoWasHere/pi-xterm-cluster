@@ -152,10 +152,13 @@ h1 {
     border-radius: 0 0 8px 8px;
     padding: 10px;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
 }
 
 #terminal {
-    height: 100%;
+    flex: 1;
+    min-height: 0;
 }
 
 .info-panel {
